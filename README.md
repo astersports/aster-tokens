@@ -107,7 +107,7 @@ Weights `--atk-fw-*` (400/500/600/700), line-heights `--atk-lh-{tight,body}`,
 | `nova-select` | **editorial** | sales demo / showroom — classified by *job*, not plumbing |
 | `aster-sports` | **app** | Hub; half of the Hub↔App P0 invariant. Scoped `broadcast` deviation |
 | `aster-studio` | **app** | Print Studio, whole repo (Join/Billing included) |
-| `st-patricks-armonk` | **app + parish deviation** | adopts the app *system*, keeps parish colours + Fraunces |
+| `st-patricks-armonk` | **app + parish deviation** | adopts the app *system*, keeps parish colours + Fraunces. Scoped `primetime` deviation |
 | `aster-weather` | **`outOfScope`** | **deliberately excluded** — headless library, no UI or type surface |
 
 `aster-weather`'s exclusion is *declared* in the `outOfScope` block, not an omission, so
@@ -115,7 +115,7 @@ coverage is provably complete at five in-scope repos.
 
 ---
 
-## 3. Deviations — two approved, two retired
+## 3. Deviations — three approved, two retired
 
 A deviation **adds** to a surface's allowed faces. The class families stay **required**: a
 deviation never replaces them.
@@ -132,6 +132,14 @@ Condensed** display + **Barlow** body. The rest of the Hub stays app-clean.
 the **minimum floors after the lift**: post-lift body ≈18px still clears the 17px readable
 floor. A consumer guard must validate the post-lift result against the floors, not assert
 the absolute px verbatim.
+
+### `primetime` — st-patricks-armonk, approved Frank 2026-12-04 (st-patricks-armonk ruling 84)
+
+Scope: the Prime Time CYO sections only — the homepage CYO home-games band and the `/cyo` page
+body, styled from `client/src/pages/youth/cyoGames/primeTime/primeTime.css`. **Barlow
+Condensed** display; body stays **Inter** (plain Barlow is not approved). The parish deviation
+above is unchanged. This package allows the face for the whole surface (§4.2); the parish
+drift-guard must allow it inside that stylesheet and flag it everywhere else.
 
 ### RETIRED: `night` — and why it was removed rather than repurposed
 
@@ -351,6 +359,7 @@ Rollback = re-pin the previous SHA. Every hop is versioned, reviewable, reversib
   approved font families is design surface** — and therefore held pending
   `[release-approved]`, by design.
 - **`v0.5.0`** — **retires `storefront`** (Figtree approved for no surface); aster-io's editorial end-state holds with no deviation. MINOR (retiring a font family is design surface), released with `[release-approved]`.
+- **`v0.6.0`** — **declares the st-patricks-armonk scoped `primetime` deviation** (Barlow Condensed display on the Prime Time CYO sections; owner ruling 2026-12-04, st-patricks-armonk ruling 84). Additive; the parish deviation is unchanged. MINOR (declaring a font family is design surface), so the tag is held pending `[release-approved]`.
 
 ---
 

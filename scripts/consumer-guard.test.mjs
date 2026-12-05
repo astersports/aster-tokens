@@ -69,6 +69,33 @@ test("a retired deviation's faces are approved for NO surface", () => {
   }
 });
 
+/* v0.6.0 — st-patricks-armonk's scoped 'primetime' deviation (owner ruling 2026-12-04,
+   st-patricks-armonk ruling 84). It ADDS Barlow Condensed to the parish surface and nothing
+   else: plain Barlow, the retired faces and the editorial faces stay off its allowlist, the
+   Fraunces heading deviation stays, and no other surface is widened by it. Removing the
+   scopedDeviations entry fails the first assertion. */
+test("st-patricks 'primetime' adds Barlow Condensed — and only that — to the parish surface", () => {
+  const stp = approvedFamiliesForSurface("st-patricks-armonk");
+  assert.ok(stp.allowed.includes("Barlow Condensed"),
+    "st-patricks-armonk must allow Barlow Condensed (scoped 'primetime' deviation, ruling 84)");
+  assert.deepEqual([...stp.allowed].sort(), ["Barlow Condensed", "Fraunces", "IBM Plex Mono", "Inter"]);
+  // the class families stay REQUIRED — a deviation adds, it never replaces
+  assert.deepEqual([...stp.required].sort(), ["IBM Plex Mono", "Inter", "Inter"]);
+  // the faces it excluded before, it still excludes
+  for (const face of ["Barlow", "Space Grotesk", "Space Mono", "Figtree", "Instrument Serif", "IBM Plex Sans"]) {
+    assert.ok(!stp.allowed.includes(face), `st-patricks-armonk must still exclude "${face}"`);
+  }
+  // the existing parish deviation is untouched
+  assert.equal(stp.deviation?.headings, "Fraunces");
+  assert.equal(stp.deviation?.scale?.remLiftPercent, 112.5);
+  assert.equal(stp.deviation?.scale?.approvedBy, "Frank 2026-07-19 (ratified R6)");
+  // and the widening stays on this surface
+  for (const other of ["aster-io", "aster-studio", "nova-select"]) {
+    assert.ok(!approvedFamiliesForSurface(other).allowed.includes("Barlow Condensed"),
+      `${other} must not inherit Barlow Condensed from the parish deviation`);
+  }
+});
+
 test("unknown surface throws (fail-loud, never silent)", () => {
   assert.throws(() => approvedFamiliesForSurface("nope"), /no surface/);
 });
