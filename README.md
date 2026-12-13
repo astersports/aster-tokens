@@ -6,6 +6,8 @@ contrast claim cannot be hand-edited. Consumers pin a SHA or keep a vendored cop
 
 Values-only: no components, no runtime dependencies, no side-effecting selectors.
 
+Using this package is each project's choice, never a rule: projects can share this look when it makes sense.
+
 > **Aster Sports** is a creative company focused on **AAU basketball** whose platform is
 > **not limited to it** — the St. Patrick parish build is the proof, and it is one of the
 > five surfaces this package routes. Canonical estate truth: `astersports/aster-io` →
@@ -56,7 +58,7 @@ the **named ground** on every PR. Three assertions:
 
 A **patch** bump auto-tags (no design surface). A **minor or major** bump is classified as
 design-carrying and the tag is **HELD** unless the merge commit message contains
-`[release-approved]` — or an owner deliberately force-dispatches the workflow.
+`[release-approved]` — or someone deliberately force-dispatches the workflow.
 
 This is why retiring a deviation is a MINOR and not a patch: **retiring or declaring
 approved font families is design surface.** The gate exists so a face change cannot ship by

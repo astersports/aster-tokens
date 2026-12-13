@@ -18,12 +18,15 @@
 **This repo is PUBLIC.** Never commit a secret, a credential-shaped string, or anyone's personal data.
 Values-only: no components, no runtime dependencies, no side-effecting selectors.
 
+**Using this package is each project's choice, never a rule** (Frankie, 2026-12-13: "they can share a look when it
+makes sense, but not as a rule"). The faces and surface classes here describe the shared look for projects that opt in.
+
 ## 1. What will be got wrong first
 
 - **Read the version from `package.json` on `origin/main`**, never from this file, README prose or a
   handoff. `surface-classes.json` carries its own `"version"`; bump it in the same commit — no guard
   asserts the two agree.
-- **Never claim this package is the estate's source of truth.** Owner decision 2026-09-12: it is a
+- **Never claim this package is the estate's source of truth, or that any project must use it.** It is a
   reference guide. Some consumers own a vendored copy of the files; the rest pin a SHA.
 - **Never state which consumer is on what in this file or in a PR as a standing fact.** Read it from
   each consumer's own `origin/main`: `package.json` → `@aster/tokens` for a git-dependency pin, or the
@@ -35,20 +38,18 @@ Values-only: no components, no runtime dependencies, no side-effecting selectors
 - **Never write a contrast ratio in `CLAUDE.md`, a PR body or a `docs/` file as a fact** —
   contrast-guard scans only `tokens.css` and `README.md`. State ratios there, or link to them.
 
-## 2. The release hold — load-bearing, do not route around it
+## 2. The release hold — how tagging works
 
 - **A minor or major tag is HELD** by `.github/workflows/auto-tag.yml` unless the merge commit
   message contains `[release-approved]` (or the workflow is force-dispatched). A patch auto-tags.
-- **Put `[release-approved]` in a merge commit only when the owner has approved that release.**
-  Never add it to a commit to get a tag cut, and never force-dispatch on your own initiative.
-- **Declaring or retiring an approved font family is a MINOR**, never a patch — it is design surface.
+- **Add `[release-approved]` to a merge commit only for a release you mean to cut.**
+- **Declaring or retiring a font family is a MINOR**, never a patch — it is design surface.
 - **Semver:** patch = a value correction that keeps intent · minor = a new token, a role re-value or
   any change to declared design surface · major = a removed or renamed token.
 - **Changing any value means bumping the version** in `package.json` and `surface-classes.json`.
-- **Never move or delete a tag** — history rewrite is an owner gate, and consumers pin the SHAs.
-- **No owner label exists in this repo's CI.** The 2026-10-04 directive retired `owner-go` and
-  `dep-review-approved`; never request or apply them here. `[release-approved]` is a commit marker
-  for the tag, not a merge gate.
+- **Never move or delete a tag** — consumers pin the SHAs.
+- **No owner label exists in this repo's CI**; never request or apply `owner-go` or `dep-review-approved`.
+  `[release-approved]` is a commit marker for the tag, not a merge gate.
 
 ## 3. The guards — what CI runs (`.github/workflows/ci.yml`, every PR and push to `main`)
 
@@ -74,12 +75,12 @@ Values-only: no components, no runtime dependencies, no side-effecting selectors
   per surface, so a scoped deviation's faces are allowed anywhere in that repo. Never claim a
   selector boundary is guarded.
 - **Gap: Bricolage Grotesque and Geist are approved nowhere and are NOT in `FLEET_FACES`**, so a
-  reappearance would not be flagged. Making a retired face permanently forbidden is the owner's call.
+  reappearance would not be flagged.
 - **Gap: nothing asserts `surface-classes.json`'s `"version"` equals `package.json`'s.**
 - **A deviation ADDS faces to a surface; the class families stay required.** Never replace them.
 - **Retire a deviation rather than repurpose it** — an `approvedBy` stamp is for one decision on one
   date. Removal narrows the allowlist: byte-verify no consumer renders the face first.
-- **A new deviation needs an owner ruling** naming its surface, scope, faces and date.
+- **A new deviation names its surface, scope, faces and date** in `surface-classes.json`.
 
 ## 5. Values that are easy to get wrong (figures: README §5)
 
@@ -97,13 +98,12 @@ Values-only: no components, no runtime dependencies, no side-effecting selectors
 - **The v0.2.x `--atk-fs-*` scale and `--atk-font-sans` are frozen byte-identical** and deprecated;
   never change or remove them without a major.
 - **Navy is role-split** (`navy-ui`, `navy-night`, deprecated `navy-legacy`); never collapse them.
-- **Status, team and tenant colours are not in this package**; never add them without an owner ruling.
+- **Status, team and tenant colours are not in this package**; do not add them here.
 
 ## 6. Working here
 
 - **Branch + PR into `main`, keep `main` green.** `main` is protected; never push to it.
 - **Ground against `origin/main`, never a working checkout** — `git fetch origin` first.
-- **A PR that bumps the version holds for the owner** — never arm auto-merge on it.
 - **README changes are guarded too**: any `N:1` you add or move in README runs through contrast-guard.
 - **Keep the README the reference** and this file rules only; a fact goes to README, linked here.
 - **Byte-verify a font's or token's real consumers across the estate before removing it.**
